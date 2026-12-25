@@ -149,7 +149,11 @@ Prom *load_promotion_from_file(const char *filename) {
                         for (int i = 0; i < nb_courses; i++) {
                             if (strcmp(courses_ref[i].name, cname) == 0) {
                                 s->courses = realloc(s->courses, (s->num_course + 1) * sizeof(Course));
-                                s->courses[s->num_course] = courses_ref[i]; 
+                                s->courses[s->num_course] = courses_ref[i];
+                                // Copie du nom : chaque étudiant libère le sien (sinon double free)
+                                char *name = malloc(strlen(courses_ref[i].name) + 1);
+                                if (name) strcpy(name, courses_ref[i].name);
+                                s->courses[s->num_course].name = name;
                                 c = &s->courses[s->num_course];
                                 s->num_course++;
                                 break;
@@ -166,6 +170,9 @@ Prom *load_promotion_from_file(const char *filename) {
         }
     }
 
+    for (int i = 0; i < nb_courses; i++) {
+        free(courses_ref[i].name);
+    }
     free(courses_ref);
     fclose(f);
     return promo;

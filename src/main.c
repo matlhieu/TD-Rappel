@@ -55,13 +55,13 @@ void display_sorted_api(Prom *p, int mode, const char* mode_name) {
 */ 
 
 int main() {
-    Prom *promo = load_promotion_binary("binary.bin");
+    Prom *promo = load_promotion_binary("data/binary.bin");
     if (promo != NULL) {
         printf("Loading succeed from 'binary.bin'\n");
     } 
     else {
         printf("No save found => loading 'data.txt'\n");
-        promo = load_promotion_from_file("data.txt");
+        promo = load_promotion_from_file("data/data.txt");
 
         if (promo == NULL) {
             printf("Impossible to load 'data.txt'. Check your files.\n");
@@ -90,7 +90,9 @@ int main() {
         
         printf("Choice: ");
         if (scanf("%d", &choice) != 1) {
-            while (getchar() != '\n'); // vide buffer erreur
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF); // vide buffer erreur
+            if (c == EOF) break; // fin de l'entrée : on quitte au lieu de boucler
             continue;
         }
         while (getchar() != '\n');
@@ -115,7 +117,7 @@ int main() {
                 break;
             case 8:
                 if (promo) {
-                save_promotion_binary("binary.bin", promo);
+                save_promotion_binary("data/binary.bin", promo);
                 printf("Data saved in binary.bin\n");
                 }
                 break;
@@ -158,5 +160,6 @@ int main() {
         }
     } while (choice != 11);
 
+    prom_destroy(promo);
     return 0;
 }

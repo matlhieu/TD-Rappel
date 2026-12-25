@@ -2,8 +2,8 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -std=c99
 
-PC = pc/api.c pc/main.c pc/create.c pc/destroy.c pc/read_files.c \
-	pc/sort.c pc/display.c pc/save.c
+PC = src/api.c src/main.c src/create.c src/destroy.c src/read_files.c \
+	src/sort.c src/display.c src/save.c src/recalcul.c src/prenom.c src/endian.c
 OBJ = $(PC:.c=.o)
 
 TARGET = exec
